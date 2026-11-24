@@ -19,7 +19,6 @@ interface BoardMember {
   instagram?: string;
 }
 
-// ── 11 BOARD MEMBERS ──
 const BOARD_MEMBERS: BoardMember[] = [
   {
     id: "neeraj",
@@ -103,32 +102,19 @@ const BOARD_MEMBERS: BoardMember[] = [
       "Spearheading technical architecture, scalable engineering platforms, and core digital systems as Head of Engineering and Founding Engineer.",
   },
   {
-    id: "parveen",
+    id: "aswathy",
     num: "07",
-    name: "Parveen Musthafa",
-    firstName: "Parveen",
-    role: "Marketing Head",
-    department: "Campaigns & Outreach",
-    image: "/board-members/parveen.png",
-    linkedIn: "https://in.linkedin.com/in/parveen-n-542694435",
+    name: "Aswathy Jayakumar",
+    firstName: "Aswathy",
+    role: "HR & Legal Consultant",
+    department: "HR & Legal",
+    image: "/board-members/aswathy-suited.svg",
     description:
-      "Leading client engagement campaigns, brand outreach strategies, and high-impact marketing initiatives as Marketing Head.",
-  },
-  {
-    id: "alka",
-    num: "08",
-    name: "Alka Manoj",
-    firstName: "Alka",
-    role: "Head of Content & Creative",
-    department: "Content & Storytelling",
-    image: "/board-members/alka.png",
-    instagram: "https://www.instagram.com/aerin_nnnn13?igsi=M2NuaDE1NXVkNnNy",
-    description:
-      "Curating compelling digital content, multi-platform brand storytelling, and campaign messaging as Head of Content & Creative.",
+      "Aswathy advises the team on human resources and legal matters.",
   },
   {
     id: "anumol",
-    num: "09",
+    num: "08",
     name: "Anumole A",
     firstName: "Anumol",
     role: "Mentor & Strategic Advisor",
@@ -139,25 +125,36 @@ const BOARD_MEMBERS: BoardMember[] = [
   },
   {
     id: "beena",
-    num: "10",
+    num: "09",
     name: "Beena Mohammed Ali",
     firstName: "Beena",
-    role: "Customer Support",
-    department: "Customer Support",
+    role: "Coordination Head",
+    department: "Coordination",
     image: "/board-members/beena.png",
     description:
-      "Providing proactive customer care, smooth client onboarding, and dedicated client service delivery as Customer Support.",
+      "Beena coordinates work across the agency’s teams.",
   },
   {
     id: "nejumath",
-    num: "11",
+    num: "10",
     name: "Nejumath Zeyana",
     firstName: "Nejumath",
-    role: "Customer Support",
-    department: "Customer Support",
+    role: "Client Relation and Operation Head",
+    department: "Client Relations & Operations",
     image: "/board-members/nejumath.png",
     description:
-      "Delivering dedicated client assistance, seamless communication, and responsive customer care as Customer Support.",
+      "Nejumath leads client relations and day-to-day agency operations alongside Mumthas.",
+  },
+  {
+    id: "mumthas",
+    num: "11",
+    name: "Mumthas P J",
+    firstName: "Mumthas",
+    role: "Client Relation and Operation Head",
+    department: "Client Relations & Operations",
+    image: "/board-members/mumthas-suited.svg",
+    description:
+      "Mumthas leads client relations and day-to-day agency operations alongside Nejumath.",
   },
 ];
 
@@ -237,17 +234,12 @@ export default function BoardMembersSection() {
           </p>
         </div>
 
-        {/* ── CARD GRID (5 Columns x 2 Rows) ── */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-7 max-w-6xl mx-auto">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-7 max-w-6xl mx-auto">
           {BOARD_MEMBERS.map((member) => (
             <div
               key={member.id}
               onClick={() => setSelectedId(member.id)}
-              className={`group cursor-pointer flex flex-col relative transition-all duration-300 hover:-translate-y-2.5 select-none ${
-                member.id === "nejumath"
-                  ? "col-span-2 max-w-[calc(50%-0.5rem)] sm:max-w-none sm:col-span-1 mx-auto w-full lg:col-start-3"
-                  : ""
-              }`}
+              className="group cursor-pointer flex flex-col relative w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-7rem)/5)] transition-all duration-300 hover:-translate-y-2.5 select-none"
             >
               {/* 
                 ── THE DUAL-COLORED CARD (#091540 DARK BLUE + WHITE) ──
@@ -306,7 +298,7 @@ export default function BoardMembersSection() {
                     <h3 className="text-xs sm:text-[13.5px] font-bold text-white tracking-tight leading-snug truncate drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
                       {member.name}
                     </h3>
-                    <p className="text-[10px] sm:text-[10.5px] text-[#14FFEC] font-semibold tracking-wide truncate mt-0.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
+                    <p className="text-[10px] sm:text-[10.5px] text-[#14FFEC] font-semibold tracking-wide leading-tight mt-0.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
                       {member.role}
                     </p>
                   </div>
