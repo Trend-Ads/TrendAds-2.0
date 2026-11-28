@@ -282,18 +282,24 @@ export default function JsonLd() {
       {
         "@type": "ListItem",
         "position": 4,
+        "name": "Projects & Case Studies",
+        "item": "https://www.trend-ads.com/projects"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
         "name": "Board Members",
         "item": "https://www.trend-ads.com/#board-members"
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 6,
         "name": "Process Roadmap",
         "item": "https://www.trend-ads.com/#process-steps"
       },
       {
         "@type": "ListItem",
-        "position": 6,
+        "position": 7,
         "name": "Contact",
         "item": "https://www.trend-ads.com/#contact"
       }

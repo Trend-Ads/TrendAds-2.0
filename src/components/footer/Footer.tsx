@@ -242,15 +242,21 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <Link href="/projects" className="hover:text-[#14FFEC] transition-colors flex items-center gap-1.5 font-semibold text-white">
+                  <span>Featured Projects & Work</span>
+                  <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-[#14FFEC]/20 text-[#14FFEC] border border-[#14FFEC]/40 font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
                 <a href="/documents" className="hover:text-[#14FFEC] transition-colors flex items-center gap-1.5 font-semibold text-white">
                   <span>Free Documents & Guides</span>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-[#1B2CC1] text-white">NEW</span>
+                  <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-[#1B2CC1] text-white">FREE</span>
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-[#14FFEC] transition-colors">
-                  Case Studies & Insights
-                </a>
+                <Link href="/projects" className="hover:text-[#14FFEC] transition-colors">
+                  Case Studies & Telemetry
+                </Link>
               </li>
               <li>
                 <a href="#contact" className="hover:text-[#14FFEC] transition-colors">

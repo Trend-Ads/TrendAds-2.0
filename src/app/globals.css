@@ -680,6 +680,15 @@
   }
 }
 
+@keyframes marqueeFlowReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-marquee-flow {
   display: flex;
   width: max-content;
@@ -688,6 +697,17 @@
 }
 
 .animate-marquee-flow:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-flow-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeFlowReverse 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-flow-reverse:hover {
   animation-play-state: paused;
 }
 

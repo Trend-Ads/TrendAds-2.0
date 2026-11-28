@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -15,14 +16,18 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "#hero", id: "hero" },
   { label: "About Us", href: "#about-us", id: "about-us" },
   { label: "Services", href: "#services", id: "services" },
+  { label: "Projects", href: "/projects", id: "projects" },
   { label: "Board Members", href: "#board-members", id: "board-members" },
   { label: "Process Steps", href: "#process-steps", id: "process-steps" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("hero");
+  const [activeSection, setActiveSection] = useState<string>(
+    pathname?.startsWith("/projects") ? "projects" : "hero"
+  );
 
   // Smooth scroll handler for both desktop and mobile
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -91,6 +96,13 @@ export default function Navbar() {
 
   // Track active section as user scrolls
   useEffect(() => {
+    if (pathname !== "/") {
+      if (pathname?.startsWith("/projects")) {
+        setActiveSection("projects");
+      }
+      return;
+    }
+
     const handleScrollSpy = () => {
       const scrollPosition = window.scrollY + 220;
       const windowBottom = window.scrollY + window.innerHeight;
@@ -125,7 +137,7 @@ export default function Navbar() {
     handleScrollSpy();
     window.addEventListener("scroll", handleScrollSpy, { passive: true });
     return () => window.removeEventListener("scroll", handleScrollSpy);
-  }, []);
+  }, [pathname]);
 
   // Prevent background scrolling while full-screen mobile menu is open
   useEffect(() => {
@@ -196,7 +208,10 @@ export default function Navbar() {
         {/* Desktop Navigation Links */}
         <ul className="hero-nav-links" role="list">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+            const isActive =
+              pathname === "/projects"
+                ? item.id === "projects"
+                : activeSection === item.id;
             return (
               <li key={item.label} className="relative">
                 <a
@@ -312,7 +327,10 @@ export default function Navbar() {
               role="list"
             >
               {NAV_ITEMS.map((item, idx) => {
-                const isActive = activeSection === item.id;
+                const isActive =
+                  pathname === "/projects"
+                    ? item.id === "projects"
+                    : activeSection === item.id;
                 return (
                   <motion.li key={item.label} variants={listItemVariants}>
                     <a
