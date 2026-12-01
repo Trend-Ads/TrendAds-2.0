@@ -10,14 +10,14 @@ import { PROJECTS_DATA } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Projects & Portfolio | Trend Ads",
   description:
-    "Explore our projects, web applications, mobile platforms, and performance marketing case studies by Trend Ads.",
+    "Explore live websites, e-commerce stores, business platforms, and web applications built by Trend Ads.",
   alternates: {
     canonical: "https://www.trend-ads.com/projects",
   },
   openGraph: {
     title: "Projects & Portfolio | Trend Ads",
     description:
-      "Explore our projects, web applications, mobile platforms, and performance marketing case studies by Trend Ads.",
+      "Explore live websites, e-commerce stores, business platforms, and web applications built by Trend Ads.",
     url: "https://www.trend-ads.com/projects",
     siteName: "Trend Ads",
     images: [
@@ -40,7 +40,7 @@ export default function ProjectsPage() {
       <Navbar />
 
       {/* ── Simple Clean Header Area ── */}
-      <section className="pt-32 pb-12 sm:pt-36 sm:pb-16 bg-white border-b border-slate-200">
+      <section className="pt-32 pb-12 sm:pt-36 sm:pb-14 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
@@ -53,43 +53,16 @@ export default function ProjectsPage() {
 
           <div className="max-w-3xl">
             <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200 mb-4">
-              Our Work
+              Live Portfolio
             </span>
 
             <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
-              Selected Projects & Case Studies
+              Our Live Projects & Work
             </h1>
 
             <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              A curated look at the websites, mobile applications, and growth campaigns we have designed, built, and scaled for our clients.
+              Explore live e-commerce stores, business websites, and custom web applications designed and built by Trend Ads.
             </p>
-          </div>
-
-          {/* ── Key Metrics Strip (Clean White) ── */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-10 pt-8 border-t border-slate-100">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="text-2xl sm:text-3xl font-bold text-slate-900">4.8x</div>
-              <div className="text-xs font-semibold text-slate-700 mt-1">Average Client ROAS</div>
-              <p className="text-[11px] text-slate-500 mt-0.5">Meta & Google Ads</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="text-2xl sm:text-3xl font-bold text-slate-900">99+</div>
-              <div className="text-xs font-semibold text-slate-700 mt-1">Lighthouse Score</div>
-              <p className="text-[11px] text-slate-500 mt-0.5">Speed & SEO Performance</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="text-2xl sm:text-3xl font-bold text-slate-900">$15M+</div>
-              <div className="text-xs font-semibold text-slate-700 mt-1">Client Revenue Generated</div>
-              <p className="text-[11px] text-slate-500 mt-0.5">E-Commerce & B2B</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="text-2xl sm:text-3xl font-bold text-slate-900">100+</div>
-              <div className="text-xs font-semibold text-slate-700 mt-1">Projects Delivered</div>
-              <p className="text-[11px] text-slate-500 mt-0.5">Global Client Base</p>
-            </div>
           </div>
         </div>
       </section>
@@ -110,7 +83,7 @@ export default function ProjectsPage() {
           </h2>
 
           <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-            Let&apos;s talk about your requirements, timeline, and how we can help you build your digital product or scale your business.
+            Let&apos;s talk about your requirements, timeline, and how we can help you build your website or scale your business.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">

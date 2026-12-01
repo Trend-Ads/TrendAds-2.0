@@ -1,42 +1,27 @@
 /**
  * Trend Ads Projects & Portfolio Architecture
- * Defines data structures for client case studies, technical deliverables, and quantified performance metrics.
+ * Defines data structures for live client websites, platforms, and digital products.
  */
 
 export type ProjectCategory =
-  | "Web Engineering"
-  | "Paid Ads & CRO"
-  | "Mobile Systems"
-  | "Brand Identity"
-  | "Creative & Video";
+  | "E-Commerce & Retail"
+  | "Business & Services"
+  | "Web Apps & Platforms";
 
-export type ProjectCategorySlug = "all" | "web" | "ads" | "mobile" | "brand";
-
-export interface ProjectImpactStat {
-  label: string;
-  value: string;
-  detail: string;
-}
+export type ProjectCategorySlug = "all" | "ecommerce" | "business" | "webapp";
 
 export interface ProjectItem {
   id: string;
   slug: string;
   title: string;
   client: string;
+  domain: string;
+  liveUrl: string;
   category: ProjectCategory;
-  categorySlug: "web" | "ads" | "mobile" | "brand";
+  categorySlug: Exclude<ProjectCategorySlug, "all">;
   industry: string;
-  timeline: string;
-  completedYear: string;
   tagline: string;
-  metricBadge: string;
-  metricLabel: string;
-  sourceId?: string; // Links to SOURCE_REGISTRY in sourceRegistry.ts
-  image: string;
   overview: string;
-  challenge: string;
-  solution: string;
-  impactStats: ProjectImpactStat[];
   deliverables: string[];
   technologies: string[];
   featured?: boolean;
