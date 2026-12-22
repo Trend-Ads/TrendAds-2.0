@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import Christmas from "@/components/christmas/Christmas";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import JsonLd from "@/components/seo/JsonLd";
 
@@ -224,6 +225,7 @@ export default function RootLayout({
       </head>
       <body>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <Christmas />
       </body>
     </html>
   );

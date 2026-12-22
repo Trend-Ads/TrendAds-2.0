@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { PortraitCap, type PortraitId } from "@/components/christmas/SantaCap";
 import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface BoardMember {
-  id: string;
+  id: PortraitId;
   num: string;
   name: string;
   firstName: string;
@@ -285,6 +286,7 @@ export default function BoardMembersSection() {
                       className="object-contain object-bottom filter drop-shadow-[0_12px_22px_rgba(0,0,0,0.38)]"
                       priority={member.id === "neeraj"}
                     />
+                    <PortraitCap id={member.id} />
                   </div>
                 </div>
 
@@ -382,15 +384,17 @@ export default function BoardMembersSection() {
 
                   {/* Cutout Portrait in Modal */}
                   <div className="relative w-full h-56 sm:h-64 flex items-end justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#2196F3] to-[#1565C0] border border-white/10">
-                    <Image
-                      src={selectedMember.image}
-                      alt={selectedMember.name}
-                      width={320}
-                      height={380}
-                      className="relative z-10 max-h-full w-auto object-contain object-bottom filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.85)]"
-                      style={{ width: "auto", height: "auto" }}
-                      priority
-                    />
+                    <div className="relative w-full h-[92%]">
+                      <Image
+                        src={selectedMember.image}
+                        alt={selectedMember.name}
+                        fill
+                        sizes="320px"
+                        className="object-contain object-bottom filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.85)]"
+                        priority
+                      />
+                      <PortraitCap id={selectedMember.id} />
+                    </div>
                   </div>
 
                   {/* Member Details */}

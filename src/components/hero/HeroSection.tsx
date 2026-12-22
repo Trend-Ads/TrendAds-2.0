@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { SantaCap } from "@/components/christmas/SantaCap";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import SourceBadge from "@/components/trust/SourceBadge";
@@ -139,6 +140,7 @@ export default function HeroSection() {
           className="hero-model-img select-none pointer-events-none"
           sizes="(max-width: 768px) 100vw, 60vw"
         />
+          <SantaCap />
       </div>
 
       {/* ── Bottom-left copy ── */}

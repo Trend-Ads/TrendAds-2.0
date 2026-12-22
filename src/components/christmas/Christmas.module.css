@@ -1,0 +1,108 @@
+.cap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/santa.svg") center bottom / contain no-repeat;
+  filter: drop-shadow(0 3px 3px #26021955);
+}
+
+.snow, .lights {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 45;
+}
+
+.snow i {
+  position: absolute;
+  top: -10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 4px #80bce3aa;
+  animation: fall linear infinite;
+}
+
+.snow i:nth-child(5n) {
+  filter: blur(1.4px);
+}
+
+@keyframes fall {
+  0% { transform: translate3d(-2vw, 0, 0); }
+  33% { transform: translate3d(2vw, 34vh, 0); }
+  68% { transform: translate3d(-1vw, 69vh, 0); }
+  100% { transform: translate3d(1vw, calc(100dvh + 20px), 0); }
+}
+
+.lights {
+  display: flex;
+  bottom: auto;
+  height: 42px;
+  z-index: 101;
+}
+.lights svg {
+  width: 12.5%;
+  height: 26px;
+}
+.lights ellipse {
+  fill: currentColor;
+  filter: drop-shadow(0 0 4px currentColor);
+  animation: glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { opacity: .7; }
+  to { opacity: 1; filter: brightness(1.3) drop-shadow(0 0 6px currentColor); }
+}
+
+.ornament {
+  position: fixed;
+  top: 96px;
+  right: 20px;
+  z-index: 49;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: white;
+  background: radial-gradient(circle at 30% 18%, #ff9e95, #eb193e 32%, #a40320 74%, #ff6575);
+  box-shadow: inset 0 -3px 6px #64001866, 0 5px 12px #31203238;
+}
+.ornament::before, .ornament::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 1px;
+  height: 100px;
+  background: #ad813a;
+  pointer-events: none;
+}
+.ornament::after {
+  width: 14px;
+  height: 8px;
+  margin-bottom: -2px;
+  background: linear-gradient(90deg,#a3712f,#fff3ac,#ab6721);
+  border-radius: 3px 3px 0 0;
+}
+.ornament[data-playing="true"] {
+  background: radial-gradient(circle at 30% 18%, #86efc1, #02805c 40%, #003f34);
+}
+.ornament:hover { color: #ffeaae; }
+@media (max-width: 1050px) {
+  .lights svg { width: 25%; }
+  .lights svg:nth-child(n+5), .snow i:nth-child(n+42) { display: none; }
+}
+@media (max-width: 640px) {
+  .lights svg { width: 50%; height: 22px; }
+  .lights svg:nth-child(n+3) { display: none; }
+  .ornament { top: 86px; right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .lights ellipse { animation: none; }
+}
+@media print {
+  .snow, .lights, .ornament, .cap { display: none; }
+}
