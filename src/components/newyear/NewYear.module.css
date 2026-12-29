@@ -1,0 +1,194 @@
+/* ── New Year 2027 Theme Styles ── */
+
+.confetti,
+.garland {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 45;
+}
+
+.confetti i {
+  position: absolute;
+  top: -16px;
+  border-radius: 2px;
+  animation: confettiFall linear infinite;
+  will-change: transform;
+}
+
+.confetti i:nth-child(4n) {
+  border-radius: 50%;
+  filter: blur(0.4px);
+}
+
+.confetti i:nth-child(3n) {
+  width: 5px !important;
+  height: 9px !important;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(-2vw, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(2.5vw, 34vh, 0) rotate(130deg);
+  }
+  68% {
+    transform: translate3d(-1.5vw, 68vh, 0) rotate(260deg);
+  }
+  100% {
+    transform: translate3d(1.5vw, calc(100dvh + 24px), 0) rotate(390deg);
+  }
+}
+
+.garland {
+  display: flex;
+  bottom: auto;
+  height: 44px;
+  z-index: 101;
+}
+
+.garland svg {
+  width: 12.5%;
+  height: 28px;
+}
+
+.garland .spark {
+  fill: currentColor;
+  filter: drop-shadow(0 0 5px currentColor);
+  animation: shimmer 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  from {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1.35) drop-shadow(0 0 7px currentColor);
+    transform: scale(1.08);
+  }
+}
+
+/* ── Floating New Year 2027 Medallion & Audio Toggle ── */
+.medallion {
+  position: fixed;
+  top: 96px;
+  right: 20px;
+  z-index: 49;
+  height: 40px;
+  padding: 0 14px 0 12px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #fff8e1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(255, 223, 128, 0.45);
+  background: linear-gradient(135deg, #1b1726 0%, #2f2309 50%, #0d1638 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 236, 179, 0.35),
+    0 8px 22px rgba(10, 14, 34, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.medallion:hover {
+  transform: translateY(-1px) scale(1.02);
+  border-color: rgba(255, 215, 0, 0.85);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 236, 179, 0.5),
+    0 10px 26px rgba(212, 175, 55, 0.28);
+}
+
+.medallion[data-playing="true"] {
+  background: linear-gradient(135deg, #0b2436 0%, #103a48 55%, #1d2d50 100%);
+  border-color: rgba(20, 255, 236, 0.6);
+  color: #14ffec;
+}
+
+.yearBadge {
+  color: #ffd700;
+  font-weight: 900;
+}
+
+.medallion[data-playing="true"] .yearBadge {
+  color: #14ffec;
+}
+
+/* ── Celebratory Burst Sparkles ── */
+.burst {
+  position: fixed;
+  top: 116px;
+  right: 52px;
+  z-index: 48;
+  pointer-events: none;
+}
+
+.burstParticle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: burstOut 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes burstOut {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.2);
+  }
+}
+
+@media (max-width: 1050px) {
+  .garland svg {
+    width: 25%;
+  }
+  .garland svg:nth-child(n + 5),
+  .confetti i:nth-child(n + 30) {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .garland svg {
+    width: 50%;
+    height: 22px;
+  }
+  .garland svg:nth-child(n + 3) {
+    display: none;
+  }
+  .medallion {
+    top: 86px;
+    right: 14px;
+    height: 36px;
+    padding: 0 11px 0 10px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+  .garland .spark {
+    animation: none;
+  }
+}
+
+@media print {
+  .confetti,
+  .garland,
+  .medallion,
+  .burst {
+    display: none;
+  }
+}

@@ -17,6 +17,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "About Us", href: "#about-us", id: "about-us" },
   { label: "Services", href: "#services", id: "services" },
   { label: "Projects", href: "/projects", id: "projects" },
+  { label: "Blog", href: "/blog", id: "blog" },
   { label: "Board Members", href: "#board-members", id: "board-members" },
   { label: "Process Steps", href: "#process-steps", id: "process-steps" },
 ];
@@ -26,7 +27,11 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>(
-    pathname?.startsWith("/projects") ? "projects" : "hero"
+    pathname?.startsWith("/projects")
+      ? "projects"
+      : pathname?.startsWith("/blog")
+      ? "blog"
+      : "hero"
   );
 
   // Smooth scroll handler for both desktop and mobile
@@ -97,9 +102,6 @@ export default function Navbar() {
   // Track active section as user scrolls
   useEffect(() => {
     if (pathname !== "/") {
-      if (pathname?.startsWith("/projects")) {
-        setActiveSection("projects");
-      }
       return;
     }
 
@@ -208,10 +210,11 @@ export default function Navbar() {
         {/* Desktop Navigation Links */}
         <ul className="hero-nav-links" role="list">
           {NAV_ITEMS.map((item) => {
-            const isActive =
-              pathname === "/projects"
-                ? item.id === "projects"
-                : activeSection === item.id;
+            const isActive = pathname?.startsWith("/projects")
+              ? item.id === "projects"
+              : pathname?.startsWith("/blog")
+              ? item.id === "blog"
+              : activeSection === item.id;
             return (
               <li key={item.label} className="relative">
                 <a
@@ -327,10 +330,11 @@ export default function Navbar() {
               role="list"
             >
               {NAV_ITEMS.map((item, idx) => {
-                const isActive =
-                  pathname === "/projects"
-                    ? item.id === "projects"
-                    : activeSection === item.id;
+                const isActive = pathname?.startsWith("/projects")
+                  ? item.id === "projects"
+                  : pathname?.startsWith("/blog")
+                  ? item.id === "blog"
+                  : activeSection === item.id;
                 return (
                   <motion.li key={item.label} variants={listItemVariants}>
                     <a
